@@ -425,6 +425,18 @@ NMAP_MAP_SETTER(L, l, ocale, NSString*)
   }
 }
 
+- (void)mapView:(NMFMapView*)mapView
+    cameraWillChangeByReason:(NSInteger)reason
+                    animated:(BOOL)animated {
+  [self mapView:mapView cameraIsChangingByReason:reason];
+}
+
+- (void)mapView:(NMFMapView*)mapView
+    cameraDidChangeByReason:(NSInteger)reason
+                   animated:(BOOL)animated {
+  [self mapView:mapView cameraIsChangingByReason:reason];
+}
+
 - (void)mapView:(NMFMapView*)mapView cameraIsChangingByReason:(NSInteger)reason {
   NMFCameraPosition* pos = mapView.cameraPosition;
   if (!self.onCameraChanged)
